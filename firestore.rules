@@ -1,0 +1,105 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid}
+    // Fields:
+    //   - uid: string (required) - The user's unique ID
+    //   - email: string (required) - The user's email address
+    //   - displayName: string (optional) - The user's display name
+    //   - role: string (required, enum: ['admin', 'user']) - The user's role
+    //   - createdAt: string (optional, ISO 8601) - When the user was created
+    //
+    // Collection: activities
+    // Document ID: {activityId}
+    // Fields:
+    //   - id: string (required) - Unique activity ID
+    //   - uid: string (required) - The user who executed the command
+    //   - command: string (required) - The command executed
+    //   - status: string (required, enum: ['Success', 'Blocked', 'Failed', 'Pending']) - Execution status
+    //   - time: string (required) - Time of execution
+    //   - risk: string (required, enum: ['Low', 'Medium', 'High', 'Critical']) - Risk level
+    //   - createdAt: string (required, ISO 8601) - Timestamp for sorting
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "manish18n12@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'email', 'role']) &&
+             hasOnlyAllowedFields(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+             data.uid == request.auth.uid &&
+             isValidEmail(data.email) &&
+             data.role in ['admin', 'user'];
+    }
+
+    function isValidActivity(data) {
+      return hasRequiredFields(['uid', 'command', 'status', 'risk', 'createdAt']) &&
+             hasOnlyAllowedFields(['id', 'uid', 'command', 'status', 'time', 'risk', 'createdAt']) &&
+             data.uid == request.auth.uid &&
+             data.status in ['Success', 'Blocked', 'Failed', 'Pending'] &&
+             data.risk in ['Low', 'Medium', 'High', 'Critical'] &&
+             isValidDateString(data.createdAt);
+    }
+
+    // ===============================================================
+    // Match Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && (request.resource.data.role == 'user' || isAdmin());
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && (request.resource.data.role == resource.data.role || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    match /activities/{activityId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidActivity(request.resource.data);
+      allow update: if isAdmin(); // Only admins can modify logs
+      allow delete: if isAdmin();
+    }
+  }
+}

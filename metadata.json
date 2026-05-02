@@ -1,0 +1,5 @@
+{
+  "name": "OmniCLI: AI-Assisted Hybrid Terminal Dashboard",
+  "description": "A sophisticated web-based dashboard and AI-powered command-line interface manager. It bridges the gap between natural language prompts and shell execution with risk analysis, performance monitoring, and an interactive terminal environment.",
+  "requestFramePermissions": []
+}

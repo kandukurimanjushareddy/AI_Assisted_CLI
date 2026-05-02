@@ -1,0 +1,43 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user" },
+        "email": { "type": "string", "format": "email", "description": "The user's email address" },
+        "displayName": { "type": "string", "description": "The user's display name" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The user's role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "A command execution activity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique activity ID" },
+        "uid": { "type": "string", "description": "The user who executed the command" },
+        "command": { "type": "string", "description": "The command executed" },
+        "status": { "type": "string", "enum": ["Success", "Blocked", "Failed", "Pending"], "description": "Execution status" },
+        "time": { "type": "string", "description": "Time of execution" },
+        "risk": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"], "description": "Risk level" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp for sorting" }
+      },
+      "required": ["uid", "command", "status", "risk", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Global activity logs"
+    }
+  }
+}
