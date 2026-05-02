@@ -1,20 +1,96 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+AI-Assisted Command-Line Interface
+📌 Overview
 
-# Run and deploy your AI Studio app
+The AI-Assisted Command-Line Interface (CLI) is a system that allows users to interact with the operating system using natural language instead of traditional command syntax.
+It uses an AI model to interpret user input, generate valid commands, and execute them securely.
 
-This contains everything you need to run your app locally.
+🎯 Objectives
+Enable natural language interaction with CLI
+Reduce dependency on memorizing commands
+Improve usability and productivity
+Ensure secure command execution
+Provide transparency through command preview
+⚙️ Features
+👤 User Features
+Natural language command input
+AI-generated command preview
+Command execution with output display
+Command history tracking
+🔐 Security Features
+User authentication (Login/Register)
+Role-based access control (User/Admin)
+Risk detection for dangerous commands
+👨‍💼 Admin Features
+User management
+Activity monitoring
+System analytics dashboard
+🏗️ System Architecture
+Frontend (UI Dashboard)
+        ↓
+Backend Server
+        ↓
+AI Model (Gemini API)
+        ↓
+Validation Layer
+        ↓
+Command Execution (CMD)
+        ↓
+Output → UI
+🧩 Modules
+User Authentication
+Role-Based Access Control
+Natural Language Processing
+Command Generation
+Command Preview
+Risk Detection
+Command Execution
+Logging & History
+Admin Dashboard
+System Monitoring
+🛠️ Technologies Used
+Frontend: HTML, CSS, JavaScript / React
+Backend: Node.js / Python
+AI: Google Gemini API
+Database: MySQL / MongoDB
+Tools: MS Planner, Figma
+🚀 Agile Development
+Sprint Plan
+Sprint 1: Authentication & Role Management
+Sprint 2: AI Command Processing
+Sprint 3: Execution & Logging
+Sprint 4: Admin & Monitoring
+🧪 Testing
+Covered Areas
+Registration & Login validation
+Role-based access control
+Natural language processing
+Command execution
+Risk detection
+Sample Test Cases
+Valid/Invalid registration
+Login success/failure
+AI command generation
+Risky command detection
+🐞 Known Issues / Bugs
+Incorrect command generation (AI misinterpretation)
+Risk detection failure for some inputs
+Role misassignment edge cases
+Command execution errors
+📊 Advantages
+Beginner-friendly
+Faster workflow
+Reduces errors
+Improves productivity
+Secure and scalable
+⚠️ Limitations
+Depends on AI accuracy
+Requires internet for API
+Possible misinterpretation of commands
+🔮 Future Enhancements
+Voice-based command input
+Multi-OS support (Linux, macOS)
+Offline AI model
+Advanced analytics dashboard
+📌 Conclusion
 
-View your app in AI Studio: https://ai.studio/apps/00713c5c-430c-47d4-b5d2-49c6d95900d4
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+This project enhances traditional command-line interfaces by integrating AI-based natural language processing. It provides a smarter, more accessible, and secure way to interact with systems.
